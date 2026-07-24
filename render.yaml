@@ -1,0 +1,17 @@
+# Render Blueprint — deploy the KCF MCP server as a FREE web service.
+# In the Render dashboard: New + -> Blueprint -> pick this repo, or just create a
+# Web Service and Render will auto-detect the Dockerfile. Render provides $PORT and
+# an HTTPS URL; the MCP endpoint is <service-url>/mcp.
+services:
+  - type: web
+    name: kcf-mcp
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeploy: true
+    envVars:
+      - key: KCF_MCP_TRANSPORT
+        value: streamable-http
+      - key: KCF_MCP_HOST
+        value: "0.0.0.0"
