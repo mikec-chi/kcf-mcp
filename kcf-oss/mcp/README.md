@@ -14,6 +14,19 @@ coding**.
 → it **generates** the backend, then a matching frontend. Every step is a tool below;
 the assistant drives them in that order (see [Built to be agent-driven](#built-to-be-agent-driven)).
 
+### Try the hosted demo (no install)
+
+Just want to point ChatGPT (or any remote MCP host) at a live server? Use the
+project's hosted demo endpoint:
+
+```
+https://kcf-mcp.onrender.com/mcp
+```
+
+It's **read-only** (no data stored) and runs on a free tier that sleeps when idle, so
+the first request after a lull cold-starts in ~30–60s (just retry once). To run your
+own always-on instance, see [Host it yourself (free)](#host-it-yourself-free).
+
 ### One-invocation start (guided prompts)
 
 The server ships **guided prompts** — surfaced by the host (e.g. `/kcf…` in Claude,
@@ -131,33 +144,32 @@ connector docs for the current setup.
 
 After adding it, restart the host so it discovers the `kcf` tools.
 
-## Host a free public demo (Hugging Face Space)
+## Host it yourself (free)
 
-A [Hugging Face **Docker Space**](https://huggingface.co/docs/hub/spaces-sdks-docker)
-hosts the server as a public HTTPS MCP endpoint for free (no card). Maintainers
-assemble a ready-to-push Space with:
+Want your own always-on (or private) endpoint? Deploy the server to any host that
+runs a container. The free, no-card path is **Render**:
 
-```bash
-bash kcf-oss/packaging/make-hf-space.sh ../kcf-mcp-space
-```
+1. Assemble a deploy repo and push it to GitHub:
+   ```bash
+   bash kcf-oss/packaging/make-render-repo.sh ../kcf-mcp-render
+   # then create a GitHub repo and push ../kcf-mcp-render to it
+   ```
+   It contains a `Dockerfile` (binds Render's `$PORT`) and a `render.yaml` blueprint.
+2. On <https://render.com>: **New → Web Service → Public Git Repository**, paste your
+   repo URL, pick the **Free** instance, **Create**. Render builds the Dockerfile and
+   serves it at `https://<name>.onrender.com`; the MCP endpoint is that URL + `/mcp`.
 
-This produces a self-contained Space (a `Dockerfile` bound to Hugging Face's port
-`7860` + a `README.md` with the required Space front-matter, over a standalone copy
-of the toolchain).
+Render's free tier sleeps after ~15 min idle (cold start on the next hit). For an
+always-on host, the same repo deploys to Google Cloud Run (always-free usage) or any
+container platform — set `KCF_MCP_TRANSPORT=streamable-http`, `KCF_MCP_HOST=0.0.0.0`,
+and bind the platform's port.
 
-**One-command deploy** (assembles + creates + uploads with just a write token):
+> **Hugging Face note:** HF Spaces can host it too, but **Docker Spaces now require an
+> HF PRO subscription** (only static Spaces are free). `packaging/make-hf-space.sh`
+> and `packaging/deploy-hf-space.py` still work if you have PRO.
 
-```bash
-pip install "huggingface_hub>=0.23"
-export HF_TOKEN=hf_xxx     # write token from https://huggingface.co/settings/tokens
-python kcf-oss/packaging/deploy-hf-space.py <user>/<space-name>
-```
-
-Or push manually: create a Docker Space at <https://huggingface.co/new-space> and
-`git push` the assembled directory (make-hf-space.sh prints the commands). Either way
-it goes live at `https://<user>-<space>.hf.space`, and the MCP endpoint is that URL +
-`/mcp` — add it as a ChatGPT connector. The demo is **read-only** (no data, no
-persistence), so a public URL is low-risk; gate it behind a token if you prefer.
+The server is **read-only** (no data, no persistence), so a public URL is low-risk;
+gate it behind a token if you prefer.
 
 ## Tune it to your house standards (optional)
 

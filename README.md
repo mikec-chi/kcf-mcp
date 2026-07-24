@@ -1,18 +1,21 @@
-# KCF — the open knowledge-coding standard
+# KCF — The Semantic Framework for Making Knowledge Executable
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![CI](https://github.com/OWNER/kcf/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/kcf/actions/workflows/ci.yml)
+[![CI](https://github.com/mikec-chi/kcf-oss/actions/workflows/ci.yml/badge.svg)](https://github.com/mikec-chi/kcf-oss/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 
-*An open standard from [Composable Holdings Inc.](#license)*
+*The open **Knowledge Coding Framework** from [Composable Holdings Inc.](#license)*
 
-**The new vibe coding is _knowledge coding_ = semantic modeling + vibe coding.**
-Give the LLM a complete, machine-checked model of your domain first, then let it
-vibe-code from that spec instead of guessing from prose.
+**KCF helps you encode and capture business knowledge — entities, relationships,
+lifecycles, rules, and actions — so that it can be made executable.** Knowledge
+Coding is the new Vibe Coding: you model your domain into a complete, machine-checked
+semantic spec, then let an LLM build the application from that spec instead of
+guessing from prose — **knowledge coding = semantic modeling + vibe coding**.
 
 > ### 👉 Start here: [**Knowledge Coding — get running in 3 minutes**](kcf-oss/docs/KNOWLEDGE_CODING.md)
-> Connect KCF to Claude, ChatGPT, VS Code, or Cursor and build your first app by
-> just describing it.
+> Two ways in: 🌱 **no install** — point your chat LLM at the hosted connector and
+> just describe your app; or 🛠️ **build for real** — `pip install` + `kcf init` a
+> project where the model stays the source of truth.
 
 KCF turns domain knowledge — entities, relationships, lifecycles, actions,
 events — into a normalized **semantic IR**: a single JSON model that is *valid*
@@ -52,7 +55,7 @@ was dropped (`dropped: []`).
 pip install kcf-oss        # provides the `kcf` command
 
 # 1. compile a tiny domain model → semantic IR (grab the sample from the repo)
-curl -O https://raw.githubusercontent.com/OWNER/kcf/main/kcf-oss/tests/domains/business-application.kcf
+curl -O https://raw.githubusercontent.com/mikec-chi/kcf-oss/main/kcf-oss/tests/domains/business-application.kcf
 kcf compile business-application.kcf --output model-ir.json --validate
 
 # 2. is it complete enough to generate from?
@@ -79,32 +82,41 @@ IR identity was realized and nothing dropped (`dropped: []`). See
 tour, [`kcf-oss/docs/WALKTHROUGH.md`](kcf-oss/docs/WALKTHROUGH.md).
 
 KCF **stops at the IR** — a complete, machine-checked model is the deliverable.
-Turning it into running code is the LLM codegen pack's job (deterministic
-emitters are part of the separate commercial platform).
+Turning it into running code is the LLM codegen pack's job.
 
-> **From source instead:** `git clone https://github.com/OWNER/kcf.git && cd kcf && pip install -e .`
+> **From source instead:** `git clone https://github.com/mikec-chi/kcf-oss.git && cd kcf-oss && pip install -e .`
 > A source checkout also gives you the contributor gate (`kcf check`) and the
 > full-stack tooling, which need the bundled `semantic-core`.
 
 ## Use it in your chat LLM (MCP)
 
-The easiest way to use KCF is to plug it into the chat LLM you already use. The
-**[MCP server](kcf-oss/mcp/)** lets **Claude, ChatGPT, or VS Code** build a
-complete, machine-checked model of your domain and generate the app from it —
-instead of vibe-coding against prose.
+Plug KCF into the chat LLM you already use and it builds a complete, machine-checked
+model of your domain, then generates the app from it — instead of vibe-coding
+against prose.
+
+**🌱 No install — connect to the hosted server.** Point your LLM at the hosted
+connector `https://kcf-mcp.onrender.com/mcp`:
 
 ```bash
-pip install "kcf-oss[mcp]"      # provides the `kcf-mcp` command
-claude mcp add kcf -- kcf-mcp   # Claude Code; see kcf-oss/mcp/README.md for Claude Desktop / VS Code / ChatGPT
+claude mcp add --transport http kcf https://kcf-mcp.onrender.com/mcp   # Claude Code
+# ChatGPT: Settings → Connectors → add that URL. (Read-only demo; free tier, sleeps when idle.)
 ```
 
-Then just describe your domain — or invoke a guided prompt (**`model_domain`** end to
-end, **`build_model`** to model only, **`generate_app`** to generate only). The
+**🛠️ Building for real — install locally and seed a project:**
+
+```bash
+pip install "kcf-oss[mcp]"      # the `kcf` CLI + the `kcf-mcp` server
+kcf init my-app                 # a project where the model is the source of truth
+claude mcp add kcf -- kcf-mcp   # local Claude Code; see kcf-oss/mcp/README.md for other hosts
+```
+
+Either way, describe your domain — or invoke a guided prompt (**`model_domain`** end
+to end, **`build_model`** to model only, **`generate_app`** to generate only). The
 assistant drafts a `.kcf`, checks it, lets you **approve anything it inferred**
 (bulk-accept the confident gaps, or review them one by one), then generates the
 backend and a matching frontend — each proving nothing in your model was dropped.
-See **[Knowledge Coding](kcf-oss/docs/KNOWLEDGE_CODING.md)** for the full five-step
-flow.
+See **[Knowledge Coding](kcf-oss/docs/KNOWLEDGE_CODING.md)** for both paths, step by
+step.
 
 ## Try it in the browser
 
@@ -126,7 +138,6 @@ uvicorn app:app --app-dir kcf-oss/playground   # → http://127.0.0.1:8000
 | **Compiler** | `.kcf` text → normalized semantic IR with source spans |
 | **Analyzer** | validity + coverage + pattern-proof + role-resolution checks |
 | **IR schema** | versioned `model-ir-v1` JSON contract you can target from any tool |
-| **Presets** | 6 composable foundational profiles (business-application, event-driven-system, analytics-platform, …) |
 | **Codegen pack** | `codegen/` — a stack-agnostic system prompt + single-shot examples across **backend** (FastAPI, Express/Prisma, Django — each with Swagger) and **frontend** (React/TS bound to the backend's OpenAPI) tiers, plus a full per-construct coverage audit |
 | **MCP server** | `mcp/` — plug the toolchain into Claude / ChatGPT / VS Code; model a domain and generate code conversationally (`kcf-mcp`) |
 | **LLM workflow** | an ordered 16-step prompt package (`kcf-oss/workflows/`) for going from requirements to a validated IR |
@@ -145,17 +156,28 @@ uvicorn app:app --app-dir kcf-oss/playground   # → http://127.0.0.1:8000
 ## Open core
 
 KCF is open under **Apache-2.0** — the standard, compiler, analyzer, IR schema,
-foundational presets, and the codegen pack are free to use and always will be.
+and the codegen pack are free to use and always will be.
 A separate commercial platform builds *on top of* this standard; it never
 subtracts from it. See **[OPEN_CORE.md](OPEN_CORE.md)** for the exact promise.
 
 ## Contributing
 
-Issues and PRs welcome — start with **[CONTRIBUTING.md](CONTRIBUTING.md)** and
-the [good first issues](https://github.com/OWNER/kcf/labels/good%20first%20issue).
-The whole project is gated by `kcf check` (runs in CI on every PR). Changing or
-adding a grammar? Read **[EXTENDING](kcf-oss/docs/EXTENDING.md)** and open a
-**Grammar RFC** first.
+KCF gets better the more people model with it. Two tracks — start with
+**[CONTRIBUTING.md](CONTRIBUTING.md)**:
+
+- **Build on KCF** — share in the **[`community/`](community/)** area: `.kcf`
+  **models** you built, **prompt packs** (elicitation guides + codegen overrides)
+  that tuned the MCP for you, **techniques** for eliciting and generating well, a
+  **showcase** of apps you shipped, and **experimental grammars**. Each area has a
+  template and a quick check (models must be `valid` — `python
+  community/models/validate.py`).
+- **Improve the core** — new **codegen stacks**, **analyzer rules**,
+  **integrations**, or **grammar** changes (read **[EXTENDING](kcf-oss/docs/EXTENDING.md)**
+  and open a **Grammar RFC** first). The core is gated by `kcf check` (runs in CI on
+  every PR).
+
+New here? A model of a domain you know, or a technique that worked for you, is a
+great first PR. See the [good first issues](../../labels/good%20first%20issue).
 
 ## License
 

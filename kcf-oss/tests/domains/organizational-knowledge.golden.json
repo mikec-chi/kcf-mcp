@@ -171,6 +171,16 @@
   "collectionTransforms": [],
   "events": [],
   "resources": [],
+  "mutations": [],
+  "units": [],
+  "authorities": [],
+  "processes": [],
+  "calendars": [],
+  "routes": [],
+  "propositions": [],
+  "predicates": [],
+  "math": [],
+  "allocations": [],
   "organizations": [
     {
       "id": "Acme",
@@ -342,6 +352,8 @@
       "temporal": "current"
     }
   ],
+  "skills": [],
+  "capabilities": [],
   "runtimeRequirements": [
     "KnowledgeGraph",
     "Provenance",
@@ -352,36 +364,7 @@
     "AccessControl",
     "Audit"
   ],
-  "emitters": [
-    {
-      "id": "knowledge-graph",
-      "supports": [
-        "KnowledgeGraph",
-        "Provenance",
-        "TemporalQuery",
-        "PolicyEvaluation",
-        "Inference",
-        "IdentityResolution",
-        "AccessControl",
-        "Audit"
-      ],
-      "unsupportedPolicy": "error"
-    },
-    {
-      "id": "vertical-slice",
-      "supports": [
-        "KnowledgeGraph",
-        "Provenance",
-        "TemporalQuery",
-        "PolicyEvaluation",
-        "Inference",
-        "IdentityResolution",
-        "AccessControl",
-        "Audit"
-      ],
-      "unsupportedPolicy": "error"
-    }
-  ],
+  "emitters": [],
   "runtimeBindings": [],
   "sourceMap": {
     "acme.Discount": {

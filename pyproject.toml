@@ -25,7 +25,7 @@ description = "KCF — the open knowledge-coding standard: grammars, a reference
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
-authors = [{ name = "Composable Holdings Inc." }]
+authors = [{ name = "Composable Holdings Inc.", email = "mikec@composableholdings.com" }]
 keywords = [
     "semantics", "grammar", "ebnf", "code-generation", "llm",
     "knowledge-graph", "domain-modeling", "intermediate-representation",

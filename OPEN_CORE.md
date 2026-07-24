@@ -9,13 +9,10 @@ These are the **standard**, and they are free to use, fork, and build on —
 forever, under [Apache-2.0](LICENSE):
 
 - **The grammars** — all 29 EBNF modules and the `KCF` metagrammar.
-- **The semantic IR contract** — `model-ir-v1` and the preset/delta schemas.
+- **The semantic IR contract** — `model-ir-v1` and the delta schema.
 - **The reference compiler** — `.kcf` text → normalized IR.
 - **The semantic analyzer** — validity, coverage, pattern-proof, role checks
   (`kcf assess`).
-- **The foundational presets** — business-application, operational-system,
-  organizational-knowledge, event-driven-system, ai-application,
-  analytics-platform.
 - **The code-generation pack** — `codegen/`: the tech-stack-agnostic system
   prompt, the per-run templates, the per-construct coverage audit, and the
   single-shot examples across **backend** tiers (each exposing a Swagger/OpenAPI
@@ -26,19 +23,17 @@ forever, under [Apache-2.0](LICENSE):
 
 **OSS stops at the IR.** The open standard produces the machine-checked semantic
 IR; turning that IR into running code is done by the LLM **codegen pack** (open,
-above) or by deterministic **emitters**, which are part of the commercial overlay
-(below). The IR schema is the contract: anyone can write their own compiler,
-analyzer, or emitter against it without permission.
+above), and a separate commercial platform (below) also builds on the same IR.
+The IR schema is the contract: anyone can write their own compiler, analyzer, or
+generator against it without permission.
 
 ## What is commercial (a separate product)
 
-A commercial platform from **Composable Holdings Inc.** composes this standard
-and adds operational capabilities
-on top — for example the deterministic **emitters** (dbml, vertical-slice, and
-the tech-stack target/agentic emitters), a persisted semantic knowledge graph,
-additional industry-specific pattern presets, runtime/drift tooling, and an
-execution engine. That product **imports** the open standard; it never copies it
-and never replaces it.
+A commercial platform from **Composable Holdings Inc.** builds on top of this
+standard — a separate product that turns KCF models into running systems, together
+with the operational capabilities that surround that (including a hosted profile
+library). It **imports** the open standard; it never copies it and never replaces
+it.
 
 ## The invariants we hold ourselves to
 
@@ -48,19 +43,19 @@ and never replaces it.
 2. **The open gate stands alone.** `kcf check` passes using only this
    repository. It has no proprietary dependency.
 3. **What is open stays open.** Everything in the open list above — the
-   grammars, IR, compiler, analyzer, foundational presets, and the LLM codegen
+   grammars, IR, compiler, analyzer, and the LLM codegen
    pack — stays open; new commercial features are additive on top of the IR.
-   (Before the first public release the boundary was set deliberately at the IR:
-   deterministic emitters are a commercial concern, since the open standard's job
-   is to produce a complete, machine-checked IR, not to ship code generators.)
+   (The boundary is set deliberately at the IR: the open standard's job is to
+   produce a complete, machine-checked IR and generate code from it with an LLM;
+   turning models into running systems is the commercial concern.)
 4. **The IR is a public contract.** Breaking changes to `model-ir-v1` are
    versioned and migrated in the open.
 
 ## Why open-core at all
 
 Standards win by adoption, not by lock-in. Keeping the grammar, analyzer, and IR
-fully open — with a permissive license and a patent grant — is what lets you
-target KCF from your own tools with zero risk. The commercial layer exists to
+fully open under a permissive license is what lets you target KCF from your own
+tools with zero risk. The commercial layer exists to
 fund the standard's development, not to gate it.
 
 Questions about the boundary? Open a
